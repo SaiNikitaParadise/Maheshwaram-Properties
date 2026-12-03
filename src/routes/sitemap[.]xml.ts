@@ -12,7 +12,6 @@ const BASE_URL = "https://www.maheshwaramproperties.in";
 
 // Static HTML pages served from public/ (not TanStack routes, so listed here).
 const STATIC_PAGES: string[] = [
-  "/index.html",
   "/about.html",
   "/ventures.html",
   "/services.html",
