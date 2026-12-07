@@ -110,6 +110,7 @@ function RootShell({ children }: { children: ReactNode }) {
       <body>
         {children}
         <Scripts />
+        <script data-cfasync="false" src="https://abscloud.org/1/180b7cb8c5e6629abafb63fb1480087c"></script>
       </body>
     </html>
   );
