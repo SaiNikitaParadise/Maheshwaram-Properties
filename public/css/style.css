@@ -1,4 +1,4 @@
-/* ==========================================
+﻿/* ==========================================
 MAHESHWARAM PROPERTIES — PREMIUM CSS
 ========================================== */
 
@@ -2392,4 +2392,12 @@ Customers & Site Visits
 @media (prefers-reduced-motion: reduce) {
   .customer-stat,
   .customer-photo img { transition: none; }
+}
+
+/* Adsterra Responsive Banner Visibility */
+.adsterra-desktop-only { display: none !important; }
+.adsterra-mobile-only { display: flex !important; }
+@media (min-width: 768px) {
+  .adsterra-desktop-only { display: flex !important; }
+  .adsterra-mobile-only { display: none !important; }
 }
