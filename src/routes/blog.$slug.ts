@@ -13,6 +13,7 @@ const QUERY = `*[_type == "post" && slug.current == $slug][0]{
   "category": category->title,
   "authorName": author->name,
   "imageUrl": mainImage.asset->url,
+  "imageAlt": mainImage.alt,
   body[]{
     ...,
     _type == "image" => { "assetUrl": asset->url }
@@ -50,6 +51,7 @@ interface SanityPost {
   category?: string;
   authorName?: string;
   imageUrl?: string;
+  imageAlt?: string;
   body?: SanityBlock[];
 }
 
@@ -211,7 +213,7 @@ function injectMetaAndContent(html: string, slug: string, post: SanityPost) {
     )
     .replace(
       /<meta property="og:image:alt" content="[\s\S]*?" \/>/,
-      `<meta property="og:image:alt" content="${title}" />`,
+      `<meta property="og:image:alt" content="${esc(post.imageAlt || rawTitle)}" />`,
     )
     .replace(
       /<meta name="twitter:title" content="[\s\S]*?" \/>/,

@@ -55,7 +55,8 @@ document.addEventListener("DOMContentLoaded", async () => {
     publishedAt,
     "category": category->title,
     "authorName": author->name,
-    "imageUrl": mainImage.asset->url
+    "imageUrl": mainImage.asset->url,
+    "imageAlt": mainImage.alt
   }`;
 
   try {
@@ -83,12 +84,13 @@ function postCardHtml(post) {
   if (post.authorName) metaParts.push(post.authorName);
   if (dateStr) metaParts.push(dateStr);
   const img = post.imageUrl || "/images/ventures_bg.jpg";
+  const imgAlt = post.imageAlt || post.title || "";
   const postUrl = `/blog/${encodeURIComponent(post.slug)}`;
   return `
     <div class="blog-card">
       <a href="${postUrl}" class="blog-card-img-link" aria-label="Read ${escapeHtml(post.title || "article")}">
         <div class="blog-card-img-wrap">
-          <img src="${img}" alt="${escapeHtml(post.title || "")}" class="blog-card-img" loading="lazy" width="480" height="300" />
+          <img src="${img}" alt="${escapeHtml(imgAlt)}" class="blog-card-img" loading="lazy" width="480" height="300" />
         </div>
       </a>
       <div class="blog-card-body">
