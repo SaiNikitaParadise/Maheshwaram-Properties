@@ -2064,6 +2064,9 @@ background: var(--navy-light);
 .venture-img-wrap { height: auto !important; aspect-ratio: 16 / 10; }
 .venture-img { object-fit: cover; object-position: center; }
 .page-hero-bg { background-size: cover; background-position: center; }
+.venture-detail-section { padding: 18px 0 48px; }
+.adsterra-rect, .adsterra-native, .adsterra-banner { margin: 12px auto !important; }
+.breadcrumb { padding: 10px 0; }
 }
 
 @media (max-width: 480px) {
