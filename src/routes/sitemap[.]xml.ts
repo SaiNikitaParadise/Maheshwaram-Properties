@@ -39,6 +39,7 @@ const STATIC_PAGES: string[] = [
   "/ventures/vision-meadows.html",
   "/ventures/vision-palm-meadows.html",
   "/ventures/suvidha-shathabdhi.html",
+  "/ventures/chalapathi-nectar-valley.html",
 ];
 
 const SANITY_PROJECT_ID = "b70je72l";
