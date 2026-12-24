@@ -144,11 +144,20 @@ async function fetchPost(slug: string): Promise<SanityPost | null> {
   return json.result ?? null;
 }
 
+function optimizeOgImage(url?: string) {
+  if (!url) return FALLBACK_IMAGE;
+  if (url.includes("cdn.sanity.io/images/")) {
+    const sep = url.includes("?") ? "&" : "?";
+    return `${url}${sep}w=1200&h=630&fit=crop&fm=jpg&q=80`;
+  }
+  return url;
+}
+
 function injectMetaAndContent(html: string, slug: string, post: SanityPost) {
   const rawTitle = post.title ?? "Article";
   const title = esc(post.metaTitle || `${rawTitle} | Maheshwaram Properties`);
   const description = esc(post.metaDescription || post.excerpt || "");
-  const image = post.imageUrl ? esc(post.imageUrl) : FALLBACK_IMAGE;
+  const image = esc(optimizeOgImage(post.imageUrl));
   const canonical = `${SITE}/blog/${encodeURIComponent(slug)}`;
 
   const dateSource = post.publishedAt || post._createdAt;
@@ -209,7 +218,7 @@ function injectMetaAndContent(html: string, slug: string, post: SanityPost) {
     )
     .replace(
       /<meta property="og:image" content="[\s\S]*?" \/>/,
-      `<meta property="og:image" content="${image}" />\n  <meta property="og:image:width" content="1200" />\n  <meta property="og:image:height" content="630" />`,
+      `<meta property="og:image" content="${image}" />\n  <meta property="og:image:secure_url" content="${image}" />\n  <meta property="og:image:type" content="image/jpeg" />\n  <meta property="og:image:width" content="1200" />\n  <meta property="og:image:height" content="630" />`,
     )
     .replace(
       /<meta property="og:image:alt" content="[\s\S]*?" \/>/,
