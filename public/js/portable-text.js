@@ -20,7 +20,12 @@ function renderSpan(span, markDefs) {
     else {
       const def = (markDefs || []).find((d) => d._key === mark);
       if (def && def._type === "link" && def.href) {
-        text = `<a href="${escapeHtml(def.href)}" target="_blank" rel="noopener noreferrer">${text}</a>`;
+        const isInternal =
+          def.href.startsWith("/") ||
+          def.href.includes("maheshwaramproperties.in");
+        text = isInternal
+          ? `<a href="${escapeHtml(def.href)}">${text}</a>`
+          : `<a href="${escapeHtml(def.href)}" target="_blank" rel="noopener">${text}</a>`;
       }
     }
   });
