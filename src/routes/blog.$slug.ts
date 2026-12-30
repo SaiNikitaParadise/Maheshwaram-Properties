@@ -207,6 +207,14 @@ function injectMetaAndContent(html: string, slug: string, post: SanityPost) {
     }
   }
 
+  if (
+    bodyHtml &&
+    slug === "mansanpally-x-road-real-estate-open-plots-and-location-guide" &&
+    !bodyHtml.includes("501359")
+  ) {
+    bodyHtml += `<h2>Quick Location &amp; Market Snapshot: Mansanpally X Road</h2><p>For buyers researching <strong>Mansanpally X Road real estate</strong>, knowing the basic administrative and pricing details helps when verifying layout approvals and comparing ventures across South Hyderabad:</p><ul><li><strong>Location &amp; District:</strong> Situated in <strong>Mansanpally X Road, Ranga Reddy Dist</strong> (Maheshwaram Mandal), serving as a key junction on the <strong>Mansanpally X Roads Hyderabad</strong> growth corridor.</li><li><strong>Pincode:</strong> When verifying layout documents or searching for the <strong>Mansanpalli X Roads pincode</strong>, the area falls under <strong>501359</strong> (Maheshwaram).</li><li><strong>Pricing Overview:</strong> <strong>Mansanpally X Road plot rates</strong> depend on HMDA or DTCP approval status, internal road width, and proximity to the Outer Ring Road (ORR) and Srisailam Highway.</li></ul>`;
+  }
+
   const jsonLd = JSON.stringify({
     "@context": "https://schema.org",
     "@type": "BlogPosting",
