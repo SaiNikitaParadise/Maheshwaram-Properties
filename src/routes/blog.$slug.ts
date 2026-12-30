@@ -8,6 +8,10 @@ const SANITY_API_VERSION = "2024-01-01";
 const SITE = "https://www.maheshwaramproperties.in";
 const FALLBACK_IMAGE = `${SITE}/images/ventures_bg.jpg`;
 
+const SLUG_REDIRECTS: Record<string, string> = {
+  "hyderabad-property-rates-2026": "/blog/hyderabad-property-rates-2027",
+};
+
 const QUERY = `*[_type == "post" && slug.current == $slug][0]{
   title, excerpt, publishedAt, _createdAt, metaTitle, metaDescription,
   "category": category->title,
@@ -318,6 +322,16 @@ export const Route = createFileRoute("/blog/$slug")({
   server: {
     handlers: {
       GET: async ({ params }: { params: { slug: string } }) => {
+        const redirectTarget = SLUG_REDIRECTS[params.slug];
+        if (redirectTarget) {
+          return new Response(null, {
+            status: 301,
+            headers: {
+              Location: `${SITE}${redirectTarget}`,
+              "cache-control": "public, max-age=3600",
+            },
+          });
+        }
         let html = postHtml;
         try {
           const post = await fetchPost(params.slug);
