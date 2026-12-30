@@ -178,7 +178,34 @@ function injectMetaAndContent(html: string, slug: string, post: SanityPost) {
   if (dateStr) metaParts.push(dateStr);
 
   const metaHtml = `<p class="blog-post-meta">${metaParts.map((p) => `<span>${esc(p)}</span>`).join("")}</p>`;
-  const bodyHtml = renderPortableText(post.body);
+  let bodyHtml = renderPortableText(post.body);
+
+  if (
+    bodyHtml &&
+    (slug === "karvy-nova" ||
+      slug === "karvy-nova-real-estate-maheshwaram-road-venture-and-location-guide")
+  ) {
+    const missingLinks: string[] = [];
+    if (!bodyHtml.includes("/ventures/karvy-nova.html")) {
+      missingLinks.push(
+        `<a href="/ventures/karvy-nova.html">Karvy Nova Venture Details</a>`,
+      );
+    }
+    if (slug !== "karvy-nova" && !bodyHtml.includes('"/blog/karvy-nova"') && !bodyHtml.includes("maheshwaramproperties.in/blog/karvy-nova\"")) {
+      missingLinks.push(`<a href="/blog/karvy-nova">Karvy Nova Overview</a>`);
+    }
+    if (
+      slug !== "karvy-nova-real-estate-maheshwaram-road-venture-and-location-guide" &&
+      !bodyHtml.includes("karvy-nova-real-estate-maheshwaram-road-venture-and-location-guide")
+    ) {
+      missingLinks.push(
+        `<a href="/blog/karvy-nova-real-estate-maheshwaram-road-venture-and-location-guide">Karvy Nova Maheshwaram Road Location Guide</a>`,
+      );
+    }
+    if (missingLinks.length > 0) {
+      bodyHtml += `<p><strong>Related Karvy Nova Pages:</strong> ${missingLinks.join(" &middot; ")}.</p>`;
+    }
+  }
 
   const jsonLd = JSON.stringify({
     "@context": "https://schema.org",
