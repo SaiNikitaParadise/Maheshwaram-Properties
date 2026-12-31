@@ -228,6 +228,14 @@ function injectMetaAndContent(html: string, slug: string, post: SanityPost) {
     bodyHtml += `<h2>Maheshwaram Location &amp; Real Estate Quick Guide</h2><p>Whether you are exploring <strong>Maheshwaram real estate</strong> for family living or long-term land investment, here are the key local details for <strong>Maheshwaram Hyderabad</strong>:</p><ul><li><strong>Jurisdiction:</strong> Located in <strong>Maheshwaram Mandal</strong>, Ranga Reddy District, <strong>Maheshwaram Telangana</strong>.</li><li><strong>Pincode:</strong> The official <strong>Maheshwaram pincode</strong> is <strong>501359</strong>.</li><li><strong>Connectivity:</strong> Well connected via <strong>Maheshwaram Road</strong>, Srisailam Highway, and ORR Exits 14 &amp; 15 toward Shamshabad Airport.</li><li><strong>Plot Options:</strong> Browse verified HMDA &amp; DTCP <a href="/ventures.html">open plots in Maheshwaram</a> on our ventures page.</li></ul>`;
   }
 
+  if (
+    bodyHtml &&
+    slug === "how-to-check-hmda-and-dtcp-approval-online-in-telangana-step-by-step-2026" &&
+    !bodyHtml.includes("/ventures/shreya-green-meadows.html")
+  ) {
+    bodyHtml += `<h2>Verified HMDA &amp; DTCP Approved Ventures in Maheshwaram</h2><p>Looking for plots with verified government approvals? Explore our <a href="/ventures.html">HMDA &amp; DTCP approved Maheshwaram plots</a>, including <a href="/ventures/shreya-green-meadows.html">Shreya Green Meadows</a> (HMDA &amp; TG-RERA approved), <a href="/ventures/suvidha-shathabdhi.html">Suvidha – Shathabdhi Townships</a> (HMDA approved), and <a href="/ventures/chalapathi-paradise.html">Chalapathi Paradise</a> (DTCP LP No. 15/2009/H) — or check our <a href="/services.html">plot verification &amp; registration services</a>.</p>`;
+  }
+
   const jsonLd = JSON.stringify({
     "@context": "https://schema.org",
     "@type": "BlogPosting",
