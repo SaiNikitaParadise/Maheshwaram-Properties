@@ -2065,7 +2065,6 @@ background: var(--navy-light);
 .venture-img { object-fit: cover; object-position: center; }
 .page-hero-bg { background-size: cover; background-position: center; }
 .venture-detail-section { padding: 18px 0 48px; }
-.adsterra-rect, .adsterra-native, .adsterra-banner { margin: 12px auto !important; }
 .breadcrumb { padding: 10px 0; }
 }
 
@@ -2397,10 +2396,3 @@ Customers & Site Visits
   .customer-photo img { transition: none; }
 }
 
-/* Adsterra Responsive Banner Visibility */
-.adsterra-desktop-only { display: none !important; }
-.adsterra-mobile-only { display: flex !important; }
-@media (min-width: 768px) {
-  .adsterra-desktop-only { display: flex !important; }
-  .adsterra-mobile-only { display: none !important; }
-}
