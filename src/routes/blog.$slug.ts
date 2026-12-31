@@ -201,18 +201,29 @@ function injectMetaAndContent(html: string, slug: string, post: SanityPost) {
   const metaHtml = `<p class="blog-post-meta">${metaParts.map((p) => `<span>${esc(p)}</span>`).join("")}</p>`;
   let bodyHtml = renderPortableText(post.body);
 
-  if (
-    bodyHtml &&
-    (slug === "karvy-nova" ||
-      slug === "karvy-nova-real-estate-maheshwaram-road-venture-and-location-guide")
-  ) {
+  const karvySlugs = [
+    "karvy-nova",
+    "karvy-nova-real-estate",
+    "karvy-nova-real-estate-maheshwaram-road-venture-and-location-guide",
+    "karvy-nova-toopra-khurd-plots-2027-a-simple-buyer-s-guide",
+  ];
+
+  if (bodyHtml && slug === "karvy-nova" && !bodyHtml.includes("Karvy Nova Ameerpet")) {
+    bodyHtml += `<h2>Karvy Nova Real Estate: Ameerpet &amp; Shamshabad Corridor Overview</h2><p>Buyers exploring <strong>Karvy Nova real estate</strong> often search for <strong>Karvy Nova Ameerpet</strong> because the 130-acre layout is situated in Ameerpet Village (Tupra Khurd), Maheshwaram Mandal. Its 15-minute drive to Rajiv Gandhi International Airport also makes <strong>Karvy Nova Shamshabad</strong> a popular choice for NRI and frequent-traveller plot buyers along the ORR belt.</p>`;
+  }
+
+  if (bodyHtml && karvySlugs.includes(slug)) {
     const missingLinks: string[] = [];
     if (!bodyHtml.includes("/ventures/karvy-nova.html")) {
       missingLinks.push(
         `<a href="/ventures/karvy-nova.html">Karvy Nova Venture Details</a>`,
       );
     }
-    if (slug !== "karvy-nova" && !bodyHtml.includes('"/blog/karvy-nova"') && !bodyHtml.includes("maheshwaramproperties.in/blog/karvy-nova\"")) {
+    if (
+      slug !== "karvy-nova" &&
+      !bodyHtml.includes('"/blog/karvy-nova"') &&
+      !bodyHtml.includes('maheshwaramproperties.in/blog/karvy-nova"')
+    ) {
       missingLinks.push(`<a href="/blog/karvy-nova">Karvy Nova Overview</a>`);
     }
     if (
@@ -221,6 +232,23 @@ function injectMetaAndContent(html: string, slug: string, post: SanityPost) {
     ) {
       missingLinks.push(
         `<a href="/blog/karvy-nova-real-estate-maheshwaram-road-venture-and-location-guide">Karvy Nova Maheshwaram Road Location Guide</a>`,
+      );
+    }
+    if (
+      slug !== "karvy-nova-toopra-khurd-plots-2027-a-simple-buyer-s-guide" &&
+      !bodyHtml.includes("karvy-nova-toopra-khurd-plots-2027-a-simple-buyer-s-guide")
+    ) {
+      missingLinks.push(
+        `<a href="/blog/karvy-nova-toopra-khurd-plots-2027-a-simple-buyer-s-guide">Karvy Nova Toopra Khurd Plots 2027 Guide</a>`,
+      );
+    }
+    if (
+      slug !== "karvy-nova-real-estate" &&
+      !bodyHtml.includes('"/blog/karvy-nova-real-estate"') &&
+      !bodyHtml.includes('maheshwaramproperties.in/blog/karvy-nova-real-estate"')
+    ) {
+      missingLinks.push(
+        `<a href="/blog/karvy-nova-real-estate">Karvy Nova Real Estate</a>`,
       );
     }
     if (missingLinks.length > 0) {
