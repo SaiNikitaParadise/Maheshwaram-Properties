@@ -162,6 +162,23 @@ function optimizeOgImage(url?: string) {
   return url;
 }
 
+function linkFirstInParagraph(html: string, phrase: string, href: string): string {
+  const escaped = phrase.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  let replaced = false;
+  return html.replace(/<p>([\s\S]*?)<\/p>/g, (full, inner) => {
+    if (replaced || inner.includes("<a ")) return full;
+    const next = inner.replace(
+      new RegExp(`\\b(${escaped})\\b`),
+      `<a href="${href}">$1</a>`,
+    );
+    if (next !== inner) {
+      replaced = true;
+      return `<p>${next}</p>`;
+    }
+    return full;
+  });
+}
+
 function injectMetaAndContent(html: string, slug: string, post: SanityPost) {
   const rawTitle = post.title ?? "Article";
   const title = esc(post.metaTitle || `${rawTitle} | Maheshwaram Properties`);
@@ -230,10 +247,16 @@ function injectMetaAndContent(html: string, slug: string, post: SanityPost) {
 
   if (
     bodyHtml &&
-    slug === "how-to-check-hmda-and-dtcp-approval-online-in-telangana-step-by-step-2026" &&
-    !bodyHtml.includes("/ventures/shreya-green-meadows.html")
+    slug === "how-to-check-hmda-and-dtcp-approval-online-in-telangana-step-by-step-2026"
   ) {
-    bodyHtml += `<h2>Verified HMDA &amp; DTCP Approved Ventures in Maheshwaram</h2><p>Looking for plots with verified government approvals? Explore our <a href="/ventures.html">HMDA &amp; DTCP approved Maheshwaram plots</a>, including <a href="/ventures/shreya-green-meadows.html">Shreya Green Meadows</a> (HMDA &amp; TG-RERA approved), <a href="/ventures/suvidha-shathabdhi.html">Suvidha – Shathabdhi Townships</a> (HMDA approved), and <a href="/ventures/chalapathi-paradise.html">Chalapathi Paradise</a> (DTCP LP No. 15/2009/H) — or check our <a href="/services.html">plot verification &amp; registration services</a>.</p>`;
+    bodyHtml = linkFirstInParagraph(bodyHtml, "Buying a plot", "/ventures.html");
+    bodyHtml = linkFirstInParagraph(bodyHtml, "Registration", "/services.html");
+    bodyHtml = linkFirstInParagraph(bodyHtml, "Hyderabad", "/blog/hyderabad-property-rates-2027");
+    bodyHtml = linkFirstInParagraph(bodyHtml, "Rangareddy", "/blog/maheshwaram-real-estate");
+    bodyHtml = linkFirstInParagraph(bodyHtml, "HMDA", "/blog/hmda-plots-in-maheshwaram");
+    if (!bodyHtml.includes("/ventures/shreya-green-meadows.html")) {
+      bodyHtml += `<h2>Verified HMDA &amp; DTCP Approved Ventures in Maheshwaram</h2><p>Looking for plots with verified government approvals? Explore our <a href="/ventures.html">HMDA &amp; DTCP approved Maheshwaram plots</a>, including <a href="/ventures/shreya-green-meadows.html">Shreya Green Meadows</a> (HMDA &amp; TG-RERA approved), <a href="/ventures/suvidha-shathabdhi.html">Suvidha – Shathabdhi Townships</a> (HMDA approved), and <a href="/ventures/chalapathi-paradise.html">Chalapathi Paradise</a> (DTCP LP No. 15/2009/H) — or check our <a href="/services.html">plot verification &amp; registration services</a>.</p>`;
+    }
   }
 
   const jsonLd = JSON.stringify({
